@@ -1,200 +1,57 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بيت وئام الدافي ❄ 2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tajawal,Tahoma,sans-serif;font-weight:500;font-size:1.15rem;line-height:1.9;background:#2b2440;color:#fff8ec;text-align:center}
-section{max-width:640px;margin:26px auto;padding:18px 12px;background:#3a3055;border:4px solid #e8b97a;box-shadow:8px 8px 0 #1c172b}
-@media(max-width:680px){section{margin:22px 12px}}
-h1,h2{color:#ffd28a}
-.en{direction:ltr;font-size:1.05rem;color:#fff}
-canvas{display:block;margin:10px auto;width:100%;image-rendering:pixelated;touch-action:manipulation}
-button{font:800 1.05rem Tajawal,Tahoma,sans-serif;background:#ffd28a;color:#2b2440;border:0;box-shadow:4px 4px 0 #a86454;padding:8px 14px;margin:6px;cursor:pointer}
-button:active{transform:translate(3px,3px);box-shadow:none}
-button:focus-visible{outline:3px solid #fff}
-#say{min-height:70px;margin-top:8px}
-#letter{display:none;background:#fbeed8;color:#3a3055;padding:14px;margin-top:10px;border:4px dashed #a86454}
-#pad{max-width:336px;touch-action:none;border:4px solid #e8b97a;cursor:crosshair}
-.sw{width:38px;height:38px;padding:0;border:3px solid transparent}
-.sw.on{border-color:#fff}
-.key{width:54px;height:76px;padding:0;font-size:1.6rem}
-.key.lit{filter:brightness(1.6);transform:translateY(-8px)}
-iframe{width:100%;aspect-ratio:16/9;border:0}
-a{color:#ffd28a}
-</style>
-</head>
-<body>
-<section>
-<h1>بيت وئام الدافي · 2027</h1>
-<p class="en">Tap things in the room</p>
-<canvas id="room" width="320" height="240" aria-label="غرفة شتوية دافية"></canvas>
-<div><button id="gift">🎁 هديتك</button><button id="music">🎶 الموسيقى</button><button id="lamp">💡 الأنوار</button></div>
-<p id="say" aria-live="polite">أهلًا وئام! المسي الكنب، القطة، المدفأة، الشباك أو علبة الموسيقى.</p>
-<div id="letter">
-<p>يا وئام، لو كان للصداقة بيت فهو قعدتنا سوا. شكرًا لأنك الدفا في الأيام الباردة، والضحكة اللي ترجع لي مزاجي. أتمنى لك 2027 خفيفة وحلوة، وأنا جنبك فيها.</p>
-<p class="en">If friendship were a house, it would be us on that couch. Happy 2027, Wiam. Thank you for being my warmth.</p>
-</div>
-</section>
-
-<section>
-<h2>🎨 مرسم وئام</h2>
-<p>ارسمي لنا ذكرى، بكسل بكسل</p>
-<div id="colors"></div>
-<canvas id="pad" width="24" height="24"></canvas>
-<button id="clear">مسح الكل</button><button id="save">حفظ الرسمة</button>
-</section>
-
-<section>
-<h2>🎼 لعبة صندوق الموسيقى</h2>
-<p>اسمعي اللحن ثم أعيديه. 5 جولات تفتح لك سر</p>
-<canvas id="toy" width="80" height="76" style="max-width:240px" aria-label="علبة موسيقى"></canvas>
-<div id="keys" dir="ltr"></div>
-<button id="play">ابدئي اللعب</button>
-<p id="score" aria-live="polite"></p>
-</section>
-
-<section>
-<h2>أغنيتنا</h2>
-<p class="en">Taylor Swift, “It’s Nice to Have a Friend”</p>
-<iframe id="yt" src="https://www.youtube.com/embed/eaP1VswBF28" title="song" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-<a href="https://www.youtube.com/watch?v=eaP1VswBF28" target="_blank" rel="noopener">افتحيها في يوتيوب</a>
-</section>
-
-<script>
-const $=id=>document.getElementById(id);let c=$('room').getContext('2d');
-const R=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x|0,y|0,w|0,h|0)};
-const O=(x,y,w,h,f,hi,lo)=>{R(x-1,y,w+2,h,'#1d1226');R(x,y-1,w,h+2,'#1d1226');R(x,y,w,h,f);if(hi)R(x,y,w,2,hi);if(lo)R(x,y+h-2,w,2,lo)};
-const E=(cx,cy,rx,ry,f)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(1-y*y/(ry*ry+1)));R(cx-w,cy+y,w*2,1,f)}};
-const heart=(x,y,f)=>{R(x+1,y,2,1,f);R(x+4,y,2,1,f);R(x,y+1,7,2,f);R(x+1,y+3,5,1,f);R(x+2,y+4,3,1,f);R(x+3,y+5,1,1,f)};
-let lights=true,fire=true,storm=false,love=0,t=0;
-
-function girl(x,y,hair,shine,top,dark,bun){
- if(bun){E(x,y-15,7,6,'#1d1226');E(x,y-15,6,5,hair)}
- E(x,y+2,17,18,'#1d1226');E(x,y+2,16,17,hair);if(!bun){R(x-16,y+4,7,24,hair);R(x+9,y+4,7,24,hair)}
- O(x-13,y+19,26,24,top,null,dark);R(x-17,y+23,5,16,dark);R(x+12,y+23,5,16,dark);
- for(let i=-10;i<10;i+=4)R(x+i,y+28,2,2,'#fbeed8');
- E(x,y+4,12,12,'#f6cba6');R(x-4,y+15,8,5,'#e3ab88');
- E(x,y-7,12,5,hair);R(x-12,y-6,6,8,hair);R(x+7,y-6,5,6,hair);R(x-7,y-10,9,2,shine);
- const blink=t%45<2;[-7,4].forEach(d=>{if(blink)R(x+d,y+5,4,1,'#3a2233');else{R(x+d,y+2,3,5,'#3a2233');R(x+d,y+2,1,2,'#fff')}R(x+d-1,y,5,1,'#8a5548')});
- R(x-10,y+8,4,2,'#ee9a96');R(x+7,y+8,4,2,'#ee9a96');R(x-3,y+10,6,1,'#a8445a');R(x-2,y+11,4,1,'#d96a74');
- O(x-5,y+31,10,9,'#fbeed8','#fff','#d9bfa8');R(x+5,y+33,3,4,'#fbeed8');R(x-3,y+31,6,2,'#7a4a38');
- R(x-9,y+34,5,5,'#f6cba6');R(x+5,y+37,4,4,'#f6cba6');
- for(let i=0;i<6;i++)R(x+Math.round(Math.sin((t+i*3)/4)*2),y+29-i*2,1,2,'#f3dfe8');
+float bell(float x, float radius) {
+  float d = x / radius;
+  return exp(-d * d);
 }
-function musicBox(x,y,on){
- O(x-15,y-28,30,17,'#8c4a55','#c9777a');R(x-12,y-25,24,11,'#f2c6a0');heart(x-3,y-23,'#d9606e');
- const a=on?t/3:0,w=Math.max(1,Math.abs(Math.cos(a))*8);
- R(x-1,y-4,2,7,'#f6cba6');for(let i=0;i<5;i++)R(x-w*(i+2)/6,y-9+i,w*(i+2)/3+1,1,i%2?'#ffd1d6':'#f08ca0');
- R(x-2,y-15,4,6,'#e8738c');E(x,y-18,2,2,'#f6cba6');R(x-2,y-21,4,2,'#4a2f2a');R(x+Math.cos(a)*5,y-15,2,2,'#f6cba6');
- E(x,y+3,11,2,'#ffd28a');O(x-17,y+6,34,17,'#a8556a','#e0908c','#6e3448');
- R(x-14,y+11,28,1,'#ffd28a');R(x-14,y+18,28,1,'#ffd28a');heart(x-3,y+12,'#ffd28a');
- R(x+18,y+13,4,2,'#ffd28a');E(x+23+Math.cos(a)*2,y+14+Math.sin(a)*4,2,2,'#ffd28a');
- if(on)[0,1,2].forEach(i=>{const p=(t+i*12)%36,nx=x-24+i*24+Math.sin(p/5)*3,ny=y-6-p;R(nx,ny,4,3,'#ffd28a');R(nx+3,ny-7,1,8,'#ffd28a');R(nx+3,ny-7,3,2,'#ffd28a')});
+
+float breeze(float s) {
+  float tide = sin(6.9 * s - 3.0 * time);
+  float gust = sin(13.0 * s - 5.0 * time + tide);
+  return 0.081 * tide + 0.026 * gust;
 }
-function draw(){
- t++;c=$('room').getContext('2d');
- R(0,0,320,176,'#4a2c4e');for(let x=8;x<320;x+=16){R(x,0,4,140,'#52325a');for(let y=10;y<136;y+=18)R(x+9,y+(x%32?9:0),2,2,'#6b466c')}
- R(0,138,320,38,'#5c3344');R(0,136,320,4,'#8a5258');for(let x=0;x<320;x+=20)R(x,142,2,34,'#4a2838');
- R(0,176,320,64,'#7d4a42');for(let y=176,r=0;y<240;y+=11,r++){R(0,y,320,1,'#4f2c2e');R(0,y+1,320,1,'#96594a');for(let x=r*29%53;x<320;x+=53)R(x,y,1,11,'#4f2c2e')}
- // window
- O(114,28,88,88,'#a86b50','#d79a6c');R(120,34,76,76,'#1b2452');R(120,62,76,24,'#2a3670');
- E(178,48,9,9,'#fff0bd');E(173,45,8,8,'#1b2452');
- [[128,96],[137,92],[186,95]].forEach(([x,y])=>{for(let i=0;i<18;i++)R(x-i/3,y-16+i,i/1.5+1,1,'#26406a')});
- E(140,108,24,9,'#aebfe8');E(178,110,24,11,'#d5e0f7');R(120,108,76,2,'#d5e0f7');
- R(150,92,20,14,'#6b3d52');for(let i=0;i<9;i++)R(160-i*1.6,83+i,i*3.2+1,1,'#f2f5ff');R(154,96,5,5,'#ffd873');R(163,97,4,9,'#ffd873');
- for(let i=0;i<(storm?110:36);i++)R(120+(i*29+Math.sin((t+i*7)/9)*3+80)%76,34+(i*17+t*(storm?2:.6))%74,i%7?1:2,i%7?1:2,'#fff');
- R(156,34,4,76,'#a86b50');R(120,70,76,4,'#a86b50');O(110,116,96,5,'#c98a60','#e8b07c');
- R(102,24,112,3,'#e8b97a');[104,194].forEach((x,s)=>{for(let y=27;y<118;y++){const w=y<80?18-(y-27)/8:y<88?9:12+(y-88)/6,l=s?x+18-w:x;R(l,y,w,1,'#a83a52');R(l+w/4,y,2,1,'#c9566a');R(l+w*.65,y,2,1,'#7d2842')}O(s?x+8:x,80,10,6,'#ffd28a')});
- // picture of the two friends
- O(214,36,30,34,'#d9a066','#f2c48a');R(218,40,22,26,'#f2d5c0');E(225,52,4,4,'#4a2f2a');E(233,52,4,4,'#2e2230');R(222,56,7,10,'#d9606e');R(230,56,7,10,'#6f9486');heart(226,42,'#d9606e');
- // stone fireplace
- O(20,0,66,78,'#6d5470');O(10,86,86,90,'#7a5d74');
- for(let y=4,r=0;y<172;y+=12,r++){const a=y<80?22:12,b=y<80?84:94;for(let x=a+(r%2)*8;x<b-4;x+=18){R(x,y,Math.min(16,b-x),9,'#8d6d84');R(x,y,Math.min(16,b-x),2,'#a7849a')}}
- O(28,114,50,62,'#24121f');E(53,118,24,10,'#24121f');
- if(fire){[['#c8383c',34],['#f07a35',26],['#ffc247',17],['#fff0a8',8]].forEach(([f,m],k)=>{for(let x=-18+k*4;x<19-k*4;x+=2){const h=m*(1-Math.abs(x)/24)+Math.sin(t/3+x*.7+k)*4;R(53+x,168-h,2,h,f)}});for(let i=0;i<6;i++)R(40+(i*11+t/2)%28,140-(t*2+i*17)%30,1,2,'#ffc247')}
- O(32,166,42,5,'#6b3f30','#a8684a');O(40,161,28,4,'#54312a');O(6,174,94,6,'#8f7290','#b396ae');
- O(4,78,98,8,'#a8684a','#d79a6c','#6b3f30');
- [[14,58],[25,64],[86,60]].forEach(([x,y],i)=>{O(x,y,5,78-y,'#fbeed8');E(x+2,y-4-(t>>2)%2,2,3,'#ffb347');R(x+2,y-4,1,2,'#fff0a8')});
- E(53,64,13,13,'#8a4f3c');E(53,64,9,9,'#fbeed8');R(53,57,1,8,'#1d1226');R(48,62,6,1,'#1d1226');
- [[18,'#b73f55'],[72,'#4f8a6a']].forEach(([x,f])=>{O(x,90,11,20,f);O(x-6,104,14,9,f);R(x-1,87,13,6,'#fbeed8')});
- // tree
- O(278,158,10,18,'#5c3a34');for(let y=28;y<162;y++){const k=(y-28)%27,w=(y-28)*.2+k*.75+3;R(282-w,y,w*2,1,k>22?'#1f4a3c':'#2f6b4a');R(282-w,y,w*.5,1,'#4a8f5a')}
- for(let y=48;y<160;y+=27)for(let x=-18;x<=18;x+=5)if(Math.abs(x)<(y-28)*.3)R(282+x,y+x*x/40+x/4,2,2,'#ffe29a');
- [[282,48],[272,70],[291,78],[266,98],[286,104],[300,128],[262,134],[280,140],[292,152],[258,154]].forEach(([x,y],i)=>{E(x,y,3,3,['#e0505f','#4f8fd9','#ffc247'][i%3]);R(x-1,y-2,1,1,(t>>3)%3==i%3?'#fff':'#ffd9c0')});
- E(282,24,3,7,'#ffd257');E(282,24,7,3,'#ffd257');R(280,22,4,4,'#fff0a8');
- // garland and lights
- for(let x=0;x<320;x+=3){const y=5+Math.sin(x/80*Math.PI)**2*9;R(x,y,4,4,x%2?'#2f6b4a':'#4a8f5a');if(x%18==0){R(x,y+5,3,4,lights&&(x/18+(t>>3))%2?['#ffd873','#ff8a8a','#8fd0ff'][x/18%3]:'#8d7a90')}if(x%80==39){O(x-5,y,5,4,'#c9404f');O(x+2,y,5,4,'#c9404f')}}
- // rug
- E(165,212,104,25,'#1d1226');E(165,212,102,23,'#8e2f4c');E(165,212,92,19,'#e0ad6c');E(165,212,88,17,'#a83a52');for(let x=90;x<245;x+=14){R(x,212,3,3,'#f2c6a0');R(x+1,210,1,7,'#f2c6a0')}
- // sofa with the two friends
- O(96,142,132,44,'#3f7272','#72aaa4');E(130,143,28,9,'#4f8884');E(194,143,28,9,'#4f8884');for(let x=108;x<220;x+=22){R(x,152,2,2,'#2b5054');R(x+11,164,2,2,'#2b5054')}
- girl(136,128,'#5a342c','#8a5544','#d9606e','#a84258',false);girl(188,128,'#2f2238','#554068','#e8a94f','#b97a34',true);
- O(102,168,120,26,'#b73f55','#e0707c','#7d2842');for(let x=108;x<220;x+=14){R(x,170,3,22,'#d96070');for(let y=172;y<190;y+=8)R(x+7,y,3,3,'#fbeed8')}for(let x=104;x<220;x+=5)R(x,195,2,4,'#e0707c');
- [82,222].forEach(x=>{O(x,158,20,40,'#4f8884','#80bab2','#2b5054');E(x+10,159,11,6,'#6a9f9a');R(x+4,199,5,5,'#4f2c2e');R(x+13,199,5,5,'#4f2c2e')});
- // sleeping cat
- const br=(t>>4)%2;E(116,218,19,9+br,'#1d1226');E(116,218,18,8+br,'#f0a860');E(116,222,13,4,'#fbe0b8');E(101,215,10,9,'#1d1226');E(101,215,9,8,'#f0a860');
- [94,104].forEach(x=>{R(x+1,203,2,2,'#f0a860');R(x,205,5,4,'#f0a860');R(x+2,206,1,2,'#ee9a96')});R(95,215,4,1,'#3a2233');R(103,215,4,1,'#3a2233');R(100,218,2,2,'#e8707a');for(let x=110;x<130;x+=6)R(x,210-br,2,6,'#c87838');R(112,224,24,4,'#e0904c');
- // gifts
- [[248,188,26,22,'#4f86c6','#fbeed8'],[278,180,28,32,'#c9404f','#ffd28a'],[262,212,22,17,'#4f8a6a','#e0505f']].forEach(([x,y,w,h,f,r])=>{O(x,y,w,h,f);R(x,y,w,5,'#ffffff33');R(x+w/2-2,y,4,h,r);E(x+w/2-5,y-3,4,3,r);E(x+w/2+5,y-3,4,3,r)});
- // music box on its table
- O(12,218,56,5,'#a8684a','#d79a6c');R(17,224,4,14,'#6b3f30');R(59,224,4,14,'#6b3f30');musicBox(40,194,!!timer);
- if(love>0){love--;for(let i=0;i<3;i++)heart(150+i*14,100+((love+i*9)%24),'#ff7d8e')}
- if(!lights){R(0,0,320,240,'rgba(18,10,45,.5)');if(fire){E(53,150,60,52,'rgba(255,150,60,.13)');E(53,150,36,32,'rgba(255,190,80,.14)')}}
- c=$('toy').getContext('2d');c.clearRect(0,0,80,76);musicBox(38,48,!!timer||t<spin);
+
+float fold(float s) {
+  float wave = 21.0 * s - 5.0 * time;
+  float curl = sin(wave + 1.2 * sin(8.0 * s - time));
+  return curl + 0.27 * sin(2.3 * wave + time * 1.5);
 }
-let spin=0;
-const say=s=>$('say').textContent=s;
-$('room').onclick=e=>{const b=e.target.getBoundingClientRect(),x=(e.clientX-b.left)*320/b.width,y=(e.clientY-b.top)*240/b.height;
-const hit=(a,d,w,h)=>x>=a&&x<a+w&&y>=d&&y<d+h;
-if(hit(10,162,60,70))$('music').click();
-else if(hit(90,200,50,30)){love=60;say('القطة: ميااو! يعني تحبك يا وئام 🐾')}
-else if(hit(245,175,65,56))openGift();
-else if(hit(10,78,88,100)){fire=!fire;say(fire?'ولّعنا المدفأة، تعالي تدفي 🔥':'طفت المدفأة، المسيها مرة ثانية')}
-else if(hit(82,108,162,96)){love=60;say('مكانك محجوز جنبي دايمًا 🤍 Your seat is always saved')}
-else if(hit(114,28,88,88)){storm=!storm;say(storm?'ثلج كثير! خلك معي جوا ❄':'هدأ الثلج')}
-else if(hit(214,36,30,34))say('أحلى صورة هي اللي تجمعنا');
-else if(hit(246,16,72,150))say('أمنيتي تحت الشجرة: تبقين بخير دايمًا ✨')};
-function openGift(){$('letter').style.display='block';say('انفتحت الهدية! اقري الرسالة 💌');love=60}
-$('gift').onclick=openGift;
-$('lamp').onclick=()=>lights=!lights;
 
-// music box sound and original melody
-let ac,timer=null,n=0;
-const tune=[76,79,84,83,79,0,77,81,86,84,81,0,76,79,84,88,86,84,83,79,84,0,0,0];
-function ding(m){ac=ac||new AudioContext();ac.resume();if(!m)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime;
-o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.14,s);g.gain.exponentialRampToValueAtTime(.001,s+1.4);o.connect(g).connect(ac.destination);o.start();o.stop(s+1.5)}
-function stop(){clearInterval(timer);timer=null}
-$('music').onclick=()=>{if(timer){stop();say('وقفنا الموسيقى')}else{ding(tune[n=0]);timer=setInterval(()=>ding(tune[++n%tune.length]),380);say('صندوق الموسيقى يعزف لك 🎶')}};
-addEventListener('blur',()=>{if(document.activeElement===$('yt'))stop()});
-setInterval(draw,80);draw();
+vec2 curtain(float s) {
+  float wind = breeze(s);
+  float x = 2.27 * s - 0.14;
+  x -= 1.08 * smoothstep(0.36, 0.68, s + wind * 0.22);
+  float y = 0.075 + 0.49 * s;
+  y += 0.039 * sin(8.1 * s - time * 3.0 + 0.64);
+  return vec2(x + wind, y + 0.23 * wind);
+}
 
-// drawing pad
-const p=$('pad').getContext('2d');let color='#d9606e',down=false;
-const blank=()=>{p.fillStyle='#fbeed8';p.fillRect(0,0,24,24)};blank();
-['#d9606e','#ffd28a','#6f9486','#7d8fc4','#3a2a30','#e89a55','#fbeed8'].forEach((f,i)=>{const b=document.createElement('button');b.className='sw'+(i?'':' on');b.style.background=f;b.setAttribute('aria-label',i==6?'ممحاة':'لون '+(i+1));if(i==6)b.textContent='⌫';
-b.onclick=()=>{color=f;document.querySelectorAll('.sw').forEach(s=>s.classList.remove('on'));b.classList.add('on')};$('colors').append(b)});
-function paint(e){const r=$('pad').getBoundingClientRect();p.fillStyle=color;p.fillRect((e.clientX-r.left-4)*24/(r.width-8)|0,(e.clientY-r.top-4)*24/(r.height-8)|0,1,1)}
-$('pad').onpointerdown=e=>{down=true;paint(e)};$('pad').onpointermove=e=>down&&paint(e);
-onpointerup=onpointercancel=()=>down=false;
-$('clear').onclick=blank;
-$('save').onclick=()=>{const o=document.createElement('canvas');o.width=o.height=480;const x=o.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage($('pad'),0,0,480,480);const a=document.createElement('a');a.download='wiam-art.png';a.href=o.toDataURL();a.click()};
+vec2 stream(float s) {
+  float arc = sin(4.8 * s + 0.55 * sin(time));
+  float y = 0.47 + 0.161 * s - 0.022 * arc;
+  float x = s - 0.11 + 0.55 * breeze(s);
+  return vec2(x, y);
+}
 
-// memory game
-const pitches=[72,76,79,84,88];let seq=[],pos=0,busy=true;
-const keys=['❄','⭐','🤍','☕','🌙'].map((s,i)=>{const b=document.createElement('button');b.className='key';b.textContent=s;b.onclick=()=>press(i);$('keys').append(b);return b});
-function flash(i){spin=t+12;ding(pitches[i]);keys[i].classList.add('lit');setTimeout(()=>keys[i].classList.remove('lit'),300)}
-function next(){busy=true;pos=0;seq.push(Math.random()*5|0);$('score').textContent=`جولة ${seq.length} من 5 · اسمعي`;
-seq.forEach((k,j)=>setTimeout(()=>{flash(k);if(j==seq.length-1)setTimeout(()=>{busy=false;$('score').textContent=`جولة ${seq.length} · دورك`},400)},700+j*600))}
-$('play').onclick=()=>{if(seq.length&&busy&&seq.length<5)return;stop();seq=[];next()};
-function press(i){if(busy){if(!seq.length)ding(pitches[i]);return}flash(i);
-if(i!==seq[pos]){busy=true;seq=[];$('score').textContent='قربتي! اضغطي «ابدئي اللعب» وحاولي مرة ثانية';return}
-if(++pos<seq.length)return;
-if(seq.length==5){busy=true;seq=[];$('score').textContent='🏆 السر: أنتِ أجمل لحن مر في سنتي';return}
-busy=true;setTimeout(next,600)}
-</script>
-</body>
-</html>
+float striation(float u) {
+  float a = 135.0 * u - 7.0 * time;
+  float b = 244.0 * u + 3.0 * time;
+  float line = sin(a + 2.6 * sin(b * 0.33 + 0.01 * time));
+  return 0.87 + 0.31 * line + 0.21 * sin(b);
+}
+
+float current(float s) {
+  float sweep = 12.2 * s - 4.0 * time;
+  float pulse = cos(sweep + 0.93 * sin(2.0 * time));
+  float spark = cos(27.0 * s - 7.0 * time);
+  return 0.74 + 0.32 * pulse + 0.127 * spark;
+}
+
+float heightAt(float s) {
+  float swell = sin(15.0 * s - time * 3.0);
+  float wind = cos(8.1 * s + time * 2.0);
+  return 0.27 + 0.068 * swell + 0.047 * wind;
+}
+
+vec2 fieldLine(vec2 foot, float altitude) {
+  float fan = 0.65 * (foot.x - 0.52) + 0.43;
+  return foot - altitude * vec2(fan, 1.0);
+}
